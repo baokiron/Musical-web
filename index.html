@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Playlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div>
+                <h1>MP3 Player</h1>
+            </div>
+            <label for="fileInput" class="upload-label">
+                <span>Upload MP3</span>
+                <input 
+                id="fileInput" accept=".mp3, audio/mpeg"
+                type="file" multiple />
+            </label>
+        </header>
+        <main class="main-layout">
+            <section class="playlist-panel panel">
+                <div class="panel-header">
+                    <h2>Playlist</h2>
+                    <span id="playListCount" class="muted-text">0 songs</span>
+                </div>
+                <div id="songList" class="song-list">
+                    <p class="empty-text">No data. Let's upload mp3 file!</p>
+                </div>
+            </section>
+            <section class="player-panel panel">
+                <div class="panel-header">
+                    <h2>Now Playing</h2>
+                </div>
+
+                <div class="cover-box">
+                    <div class="fake-cover"><span>&#9834;</span></div>
+                </div>
+                <div class="current-song-box">
+                    <p id="currentSongName" class="current-song-name">
+                        Not have any song chosen!
+                    </p>
+                    <p class="muted-text">Local Music Player</p>
+                </div>
+                <div class="control-group">
+                    <button id="togglePlayBtn" class="btn btn-primary">Play</button>
+                    <button id="playFavoritesBtn" class="btn">Play Favourites</button>
+                    <button id="shuffleFavouritesBtn" class="btn">Shuffle Favourites</button>
+                </div>
+                <div class="stats-grid">
+                    <div>
+                        <span class="muted-text">Total Sum of Songs</span>
+                        <strong id="totalSongs">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="muted-text">Favorite</span>
+                        <strong id="totalFavorites">0</strong>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="bottom-player">
+            <div class="bottom-player-info">
+                <p class="bottom-title">Player</p>
+                <p id="bottomCurrentSong" class="bottom-song-name">None of songs is played</p>
+            </div>
+
+            <audio id="audioPlayer" controls class="audio-player"></audio>
+        </footer>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
